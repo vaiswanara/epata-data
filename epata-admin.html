@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vaiswanara — e-PATA Data Admin</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -518,6 +519,9 @@
         <div class="toolbar-left" id="filterArea"></div>
         <div class="toolbar-right">
           <button type="button" onclick="openEditor(null)">+ Add New</button>
+          <button type="button" onclick="exportXlsx()">📊 Export XLSX</button>
+          <button type="button" onclick="triggerImportXlsx()">📥 Import XLSX</button>
+          <input type="file" id="xlsxFileInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleXlsxFile(event)" />
           <button type="button" onclick="downloadCurrentJson()">⬇ Download JSON</button>
           <button type="button" class="success" id="btnPublish" onclick="saveCurrentTab()">💾 Save &amp;
             Publish</button>
@@ -525,6 +529,26 @@
       </div>
       <div id="listContainer" class="item-list">
         <div class="empty">Connect to GitHub or open your local <code>epata-data</code> folder above to load data.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Mode Modal -->
+  <div class="modal-backdrop" id="importModalBackdrop">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h2>📥 Import XLSX / Excel</h2>
+        <button type="button" onclick="closeImportModal()">✕</button>
+      </div>
+      <p id="importSummary" style="margin:0 0 16px; font-size:0.92rem; color:var(--text);"></p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="primary" style="justify-content:center;" onclick="applyImportedRows('merge')">
+          ➕ Merge (Update existing by ID &amp; Add new)
+        </button>
+        <button type="button" class="danger" style="justify-content:center;" onclick="applyImportedRows('replace')">
+          ♻️ Replace All (Overwrite current tab items)
+        </button>
+        <button type="button" style="justify-content:center;" onclick="closeImportModal()">Cancel</button>
       </div>
     </div>
   </div>
@@ -614,6 +638,9 @@
         document.getElementById("lockOverlay").classList.add("hidden");
         document.getElementById("lockPassword").value = "";
         document.getElementById("lockErr").textContent = "";
+        if (!state.connected && localStorage.getItem("epata_gh_token")) {
+          connectGithub();
+        }
       } else {
         document.getElementById("lockErr").textContent = "Incorrect password. Please try again.";
       }
@@ -643,9 +670,17 @@
       shas: { broadcast: null, lessons: null, live: null },
       dirty: { broadcast: false, lessons: false, live: false },
       data: { broadcast: [], lessons: [], live: [] },
-      filters: { search: "", playlist: "ALL" },
+      filters: { search: "", playlist: "ALL", lessonOrder: "desc" },
+      selectedLessons: new Set(),
       editingIndex: null,
     };
+
+    window.addEventListener("beforeunload", (e) => {
+      if (Object.values(state.dirty).some(Boolean)) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
 
     // Init saved GitHub settings
     (function init() {
@@ -658,6 +693,9 @@
       if (savedRepo) document.getElementById("ghRepo").value = savedRepo;
       if (savedBranch) document.getElementById("ghBranch").value = savedBranch;
       renderFilters();
+      if (sessionStorage.getItem("epata_admin_unlocked") === "1" && savedToken) {
+        connectGithub();
+      }
     })();
 
     function showToast(msg, type = "info") {
@@ -847,6 +885,211 @@
       URL.revokeObjectURL(a.href);
     }
 
+    let pendingImportRows = [];
+
+    function ensureXlsxReady() {
+      if (typeof XLSX === "undefined") {
+        showToast("XLSX library could not load (internet required for first load).", "err");
+        return false;
+      }
+      return true;
+    }
+
+    function exportXlsx() {
+      if (!ensureXlsxReady()) return;
+      if (!state.connected) {
+        showToast("Please connect to GitHub or open Local Folder first.", "err");
+        return;
+      }
+      const key = state.activeTab;
+      let rows = [];
+      let sheetName = "Data";
+
+      if (key === "broadcast") {
+        sheetName = "Broadcast";
+        rows = state.data.broadcast.map((n) => ({
+          id: n.id || "",
+          date: n.date || "",
+          title: n.title || "",
+          message: n.message || "",
+          author: n.author || "",
+          priority: n.priority || "normal",
+        }));
+      } else if (key === "lessons") {
+        sheetName = "Lessons";
+        rows = state.data.lessons.map((l) => ({
+          id: l.id || "",
+          playlist: l.playlist || "",
+          title: l.title || "",
+          videoUrl: l.videoUrl || "",
+          pdfLink: l.pdfLink || "",
+          docxUrl: l.docxUrl || "",
+          url: l.url || "",
+          thumbnail: l.thumbnail || "",
+          status: l.status || "ON",
+        }));
+      } else {
+        sheetName = "LiveClasses";
+        rows = state.data.live.map((c) => ({
+          id: c.id || "",
+          title: c.title || "",
+          startTime: c.start ? toDatetimeLocalValue(c.start).replace("T", " ") : "",
+          endTime: c.end ? toDatetimeLocalValue(c.end).replace("T", " ") : "",
+          meetUrl: c.meetUrl || "",
+        }));
+      }
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      const baseName = FILES[key].replace(".json", "");
+      XLSX.writeFile(wb, `${baseName}.xlsx`, { compression: true });
+      showToast(`Exported ${rows.length} rows to ${baseName}.xlsx (Telugu & Kannada supported)!`, "ok");
+    }
+
+    function triggerImportXlsx() {
+      if (!ensureXlsxReady()) return;
+      if (!state.connected) {
+        showToast("Please connect to GitHub or open Local Folder first.", "err");
+        return;
+      }
+      const input = document.getElementById("xlsxFileInput");
+      input.value = "";
+      input.click();
+    }
+
+    function parseExcelDateMs(val) {
+      if (typeof val === "number" && !Number.isNaN(val)) {
+        // Excel serial date number
+        return Math.round((val - 25569) * 86400 * 1000);
+      }
+      const str = String(val || "").trim();
+      if (!str) return 0;
+      if (/^\d{12,13}$/.test(str)) return Number(str);
+      const parsed = Date.parse(str.replace(" ", "T"));
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    async function handleXlsxFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array", codepage: 65001 });
+        const firstSheet = wb.SheetNames[0];
+        if (!firstSheet) throw new Error("No sheet found in file.");
+        const rawRows = XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { defval: "" });
+        if (!rawRows.length) throw new Error("The selected spreadsheet is empty.");
+
+        const key = state.activeTab;
+        const normalized = [];
+
+        for (const r of rawRows) {
+          const get = (...names) => {
+            for (const n of names) {
+              for (const k of Object.keys(r)) {
+                if (k.trim().toLowerCase() === n.toLowerCase()) return String(r[k] ?? "").trim();
+              }
+            }
+            return "";
+          };
+
+          if (key === "broadcast") {
+            const title = get("title");
+            const message = get("message");
+            if (!title && !message) continue;
+            normalized.push({
+              id: get("id") || `notice-${Date.now()}-${normalized.length}`,
+              date: get("date") || new Date().toISOString().slice(0, 10),
+              title,
+              message,
+              author: get("author") || "Srikanth Dharmavaram",
+              priority: get("priority").toLowerCase() === "important" ? "important" : "normal",
+            });
+          } else if (key === "lessons") {
+            const title = get("title", "lesson title");
+            const videoUrl = get("videoUrl", "video url", "youtube", "youtube url");
+            const playlist = get("playlist", "course");
+            if (!title && !videoUrl) continue;
+            const ytId = extractYtId(videoUrl);
+            normalized.push({
+              id: get("id") || (ytId ? `${playlist}_${ytId}` : `${playlist || "lesson"}_${Date.now()}_${normalized.length}`),
+              playlist,
+              title,
+              videoUrl,
+              pdfLink: get("pdfLink", "pdf link", "pdf"),
+              docxUrl: get("docxUrl", "docx url", "docx"),
+              url: get("url", "extra url"),
+              thumbnail: get("thumbnail") || (ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : ""),
+              status: get("status").toUpperCase() === "OFF" ? "OFF" : "ON",
+            });
+          } else {
+            const title = get("title", "class title");
+            const startRaw = r.startTime ?? r.start ?? r.StartTime ?? r.Start ?? "";
+            const endRaw = r.endTime ?? r.end ?? r.EndTime ?? r.End ?? "";
+            const start = parseExcelDateMs(startRaw);
+            const end = parseExcelDateMs(endRaw) || (start ? start + 3600000 : 0);
+            if (!title || !start) continue;
+            normalized.push({
+              id: get("id") || `live-${Date.now()}-${normalized.length}`,
+              title,
+              start,
+              end,
+              meetUrl: get("meetUrl", "meet url", "meet") || "https://meet.google.com/yee-uppj-for",
+            });
+          }
+        }
+
+        if (!normalized.length) {
+          showToast("No valid rows found for this tab. Check column headers by exporting a sample XLSX first.", "err");
+          return;
+        }
+
+        pendingImportRows = normalized;
+        document.getElementById("importSummary").textContent =
+          `Found ${normalized.length} valid rows in "${file.name}" for ${FILES[key]}. Choose how to import:`;
+        document.getElementById("importModalBackdrop").classList.add("open");
+      } catch (err) {
+        showToast("Import failed: " + (err.message || "Invalid file"), "err");
+      }
+    }
+
+    function closeImportModal() {
+      pendingImportRows = [];
+      document.getElementById("importModalBackdrop").classList.remove("open");
+    }
+
+    function applyImportedRows(mode) {
+      const key = state.activeTab;
+      if (!pendingImportRows.length) return;
+
+      if (mode === "replace") {
+        state.data[key] = pendingImportRows.slice();
+      } else {
+        const byId = new Map(state.data[key].map((item, idx) => [item.id, idx]));
+        for (const row of pendingImportRows) {
+          if (row.id && byId.has(row.id)) {
+            state.data[key][byId.get(row.id)] = row;
+          } else {
+            if (key === "broadcast") state.data.broadcast.unshift(row);
+            else state.data[key].push(row);
+          }
+        }
+      }
+
+      if (key === "live") {
+        state.data.live.sort((a, b) => (a.start || 0) - (b.start || 0));
+      }
+
+      const count = pendingImportRows.length;
+      state.dirty[key] = true;
+      closeImportModal();
+      updateCounts();
+      renderFilters();
+      renderList();
+      showToast(`Imported ${count} rows (${mode}). Click "Save & Publish" to commit!`, "ok");
+    }
+
     function switchTab(tab) {
       state.activeTab = tab;
       state.filters.search = "";
@@ -869,12 +1112,28 @@
       const area = document.getElementById("filterArea");
       if (state.activeTab === "lessons") {
         const playlists = Array.from(new Set(state.data.lessons.map((l) => l.playlist).filter(Boolean)));
+        const selCount = state.selectedLessons.size;
         area.innerHTML = `
-          <select id="playlistFilter" onchange="state.filters.playlist=this.value; renderList();" style="width:auto; min-width:200px;">
+          <select id="playlistFilter" onchange="state.filters.playlist=this.value; state.selectedLessons.clear(); renderFilters(); renderList();" style="width:auto; min-width:200px;">
             <option value="ALL">All Playlists (${state.data.lessons.length})</option>
             ${playlists.map((p) => `<option value="${esc(p)}" ${state.filters.playlist === p ? "selected" : ""}>${esc(p)}</option>`).join("")}
           </select>
-          <input placeholder="Search lessons..." value="${esc(state.filters.search)}" oninput="state.filters.search=this.value; renderList();" style="width:220px;" />
+          <select id="lessonOrderFilter" onchange="state.filters.lessonOrder=this.value; renderList();" style="width:auto;" title="Display order">
+            <option value="desc" ${state.filters.lessonOrder === "desc" ? "selected" : ""}>Latest First (Desc)</option>
+            <option value="asc" ${state.filters.lessonOrder === "asc" ? "selected" : ""}>Course Order (Asc)</option>
+          </select>
+          <input placeholder="Search lessons..." value="${esc(state.filters.search)}" oninput="state.filters.search=this.value; renderList();" style="width:190px;" />
+          <button type="button" onclick="toggleSelectAllVisible()">☑ Select Visible</button>
+          ${selCount > 0 ? `
+            <button type="button" onclick="bulkSetLessonStatus('ON')">Bulk ON (${selCount})</button>
+            <button type="button" onclick="bulkSetLessonStatus('OFF')">Bulk OFF (${selCount})</button>
+            <button type="button" onclick="state.selectedLessons.clear(); renderFilters(); renderList();">Clear (${selCount})</button>
+          ` : ""}
+        `;
+      } else if (state.activeTab === "live") {
+        area.innerHTML = `
+          <input placeholder="Search live classes..." value="${esc(state.filters.search)}" oninput="state.filters.search=this.value; renderList();" style="width:220px;" />
+          <button type="button" class="danger" onclick="clearPastLiveClasses()">🧹 Clear Past Classes</button>
         `;
       } else {
         area.innerHTML = `
@@ -901,12 +1160,16 @@
         return JSON.stringify(item).toLowerCase().includes(q);
       });
 
+      if (key === "lessons" && state.filters.lessonOrder === "desc") {
+        items.reverse();
+      }
+
       if (items.length === 0) {
         container.innerHTML = `<div class="empty">No items match your filter. Click <strong>+ Add New</strong> to create one.</div>`;
         return;
       }
 
-      container.innerHTML = items.map(({ item, idx }) => {
+      container.innerHTML = items.map(({ item, idx }, pos) => {
         if (key === "broadcast") {
           return `
             <div class="item-row">
@@ -920,6 +1183,7 @@
                 <div style="font-size:0.86rem; color:#334155; margin-top:6px;">${esc(item.message || "")}</div>
               </div>
               <div class="item-actions">
+                <button type="button" onclick="duplicateItem(${idx})" title="Duplicate">📋</button>
                 <button type="button" onclick="openEditor(${idx})">Edit</button>
                 <button type="button" class="danger" onclick="deleteItem(${idx})">Delete</button>
               </div>
@@ -928,8 +1192,12 @@
         }
         if (key === "lessons") {
           const isOn = (item.status || "ON").toUpperCase() === "ON";
+          const prevIdx = pos > 0 ? items[pos - 1].idx : -1;
+          const nextIdx = pos < items.length - 1 ? items[pos + 1].idx : -1;
+          const isChecked = state.selectedLessons.has(idx);
           return `
             <div class="item-row">
+              <input type="checkbox" style="width:auto; margin-top:4px; cursor:pointer;" ${isChecked ? "checked" : ""} onchange="toggleLessonSelect(${idx}, this.checked)" />
               <div class="item-main">
                 <div class="item-title">${esc(item.title || "(Untitled)")}</div>
                 <div class="item-meta">
@@ -941,7 +1209,10 @@
                 </div>
               </div>
               <div class="item-actions">
+                <button type="button" onclick="moveLesson(${idx}, ${prevIdx})" ${prevIdx < 0 ? "disabled" : ""} title="Move Up">↑</button>
+                <button type="button" onclick="moveLesson(${idx}, ${nextIdx})" ${nextIdx < 0 ? "disabled" : ""} title="Move Down">↓</button>
                 <button type="button" onclick="toggleLessonStatus(${idx})">${isOn ? "Turn OFF" : "Turn ON"}</button>
+                <button type="button" onclick="duplicateItem(${idx})" title="Duplicate Lesson">📋</button>
                 <button type="button" onclick="openEditor(${idx})">Edit</button>
                 <button type="button" class="danger" onclick="deleteItem(${idx})">Delete</button>
               </div>
@@ -949,6 +1220,14 @@
           `;
         }
         // live
+        const now = Date.now();
+        const isLiveNow = item.start && item.end && now >= item.start && now <= item.end;
+        const isPast = item.end && now > item.end;
+        const statusBadge = isLiveNow
+          ? `<span class="badge on">🔴 Live Now</span>`
+          : isPast
+            ? `<span class="badge">Past</span>`
+            : `<span class="badge" style="background:var(--info-soft); color:var(--info); border-color:#93c5fd;">Upcoming</span>`;
         const startStr = item.start ? new Date(item.start).toLocaleString() : "";
         const endStr = item.end ? new Date(item.end).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         return `
@@ -956,17 +1235,32 @@
             <div class="item-main">
               <div class="item-title">${esc(item.title || "(Untitled)")}</div>
               <div class="item-meta">
+                ${statusBadge}
                 <span>🕒 ${esc(startStr)} – ${esc(endStr)}</span>
                 ${item.meetUrl ? `<a href="${esc(item.meetUrl)}" target="_blank" rel="noopener">Meet Link ↗</a>` : ""}
               </div>
             </div>
             <div class="item-actions">
+              <button type="button" onclick="duplicateItem(${idx})" title="Duplicate (+7 days)">📋 +7d</button>
               <button type="button" onclick="openEditor(${idx})">Edit</button>
               <button type="button" class="danger" onclick="deleteItem(${idx})">Delete</button>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function moveLesson(fromIdx, toIdx) {
+      if (fromIdx < 0 || toIdx < 0 || fromIdx >= state.data.lessons.length || toIdx >= state.data.lessons.length) {
+        return;
+      }
+      const list = state.data.lessons;
+      const temp = list[fromIdx];
+      list[fromIdx] = list[toIdx];
+      list[toIdx] = temp;
+      state.dirty.lessons = true;
+      updateCounts();
+      renderList();
     }
 
     function toggleLessonStatus(idx) {
@@ -999,11 +1293,128 @@
       return m ? m[1] : "";
     }
 
-    function openEditor(idx) {
+    function toggleLessonSelect(idx, checked) {
+      if (checked) state.selectedLessons.add(idx);
+      else state.selectedLessons.delete(idx);
+      renderFilters();
+    }
+
+    function toggleSelectAllVisible() {
+      const q = state.filters.search.toLowerCase().trim();
+      const visibleIdxs = state.data.lessons
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (state.filters.playlist !== "ALL" && item.playlist !== state.filters.playlist) return false;
+          if (!q) return true;
+          return JSON.stringify(item).toLowerCase().includes(q);
+        })
+        .map(({ idx }) => idx);
+
+      const allSelected = visibleIdxs.length > 0 && visibleIdxs.every((i) => state.selectedLessons.has(i));
+      if (allSelected) visibleIdxs.forEach((i) => state.selectedLessons.delete(i));
+      else visibleIdxs.forEach((i) => state.selectedLessons.add(i));
+      renderFilters();
+      renderList();
+    }
+
+    function bulkSetLessonStatus(status) {
+      if (!state.selectedLessons.size) return;
+      for (const idx of state.selectedLessons) {
+        if (state.data.lessons[idx]) state.data.lessons[idx].status = status;
+      }
+      state.dirty.lessons = true;
+      state.selectedLessons.clear();
+      updateCounts();
+      renderFilters();
+      renderList();
+      showToast(`Updated selected lessons to ${status}.`, "ok");
+    }
+
+    function clearPastLiveClasses() {
+      const now = Date.now();
+      const pastCount = state.data.live.filter((c) => c.end && c.end < now).length;
+      if (!pastCount) {
+        showToast("No past live classes to clear.", "info");
+        return;
+      }
+      if (!confirm(`Remove ${pastCount} past live class(es)?`)) return;
+      state.data.live = state.data.live.filter((c) => !c.end || c.end >= now);
+      state.dirty.live = true;
+      updateCounts();
+      renderList();
+      showToast(`Cleared ${pastCount} past live class(es). Click "Save & Publish" to commit.`, "ok");
+    }
+
+    function duplicateItem(idx) {
+      const key = state.activeTab;
+      const src = state.data[key][idx];
+      if (!src) return;
+
+      if (key === "broadcast") {
+        openEditor(null, {
+          ...src,
+          id: `notice-${Date.now()}`,
+          date: new Date().toISOString().slice(0, 10),
+        });
+      } else if (key === "lessons") {
+        openEditor(null, {
+          ...src,
+          id: "",
+          videoUrl: "",
+          thumbnail: "",
+          title: src.title ? `${src.title} (Copy)` : "",
+        });
+      } else {
+        const weekMs = 7 * 86400000;
+        const copy = {
+          ...src,
+          id: `live-${Date.now()}`,
+          start: (src.start || Date.now()) + weekMs,
+          end: (src.end || Date.now() + 3600000) + weekMs,
+        };
+        state.data.live.push(copy);
+        state.data.live.sort((a, b) => (a.start || 0) - (b.start || 0));
+        state.dirty.live = true;
+        updateCounts();
+        renderList();
+        showToast(`Duplicated "${copy.title}" for +7 days!`, "ok");
+      }
+    }
+
+    async function fetchYoutubeMeta() {
+      const form = document.getElementById("modalForm");
+      const urlInput = form.querySelector('input[name="videoUrl"]');
+      const titleInput = form.querySelector('input[name="title"]');
+      const thumbInput = form.querySelector('input[name="thumbnail"]');
+      if (!urlInput) return;
+
+      const videoUrl = urlInput.value.trim();
+      const ytId = extractYtId(videoUrl);
+      if (!ytId) {
+        showToast("Enter a valid YouTube URL first.", "err");
+        return;
+      }
+      if (thumbInput && !thumbInput.value.trim()) {
+        thumbInput.value = `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`;
+      }
+      try {
+        const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(videoUrl)}&format=json`);
+        if (!res.ok) throw new Error("Could not fetch title");
+        const data = await res.json();
+        if (data.title && titleInput) {
+          titleInput.value = data.title;
+          showToast("Fetched YouTube title & thumbnail!", "ok");
+        }
+      } catch {
+        showToast("Thumbnail filled; could not auto-fetch title (you can type it manually).", "info");
+      }
+    }
+
+    function openEditor(idx, prefill = null) {
       state.editingIndex = idx;
       const key = state.activeTab;
       const isNew = idx === null;
-      const item = isNew ? {} : state.data[key][idx];
+      const item = prefill || (isNew ? {} : state.data[key][idx]);
       document.getElementById("modalTitle").textContent = isNew ? "Add New Item" : "Edit Item";
 
       const fields = document.getElementById("modalFields");
@@ -1027,10 +1438,18 @@
           <div class="field" style="margin-top:10px;"><label>Message</label><textarea name="message" required>${esc(item.message || "")}</textarea></div>
         `;
       } else if (key === "lessons") {
-        const defaultPlaylist = state.filters.playlist !== "ALL" ? state.filters.playlist : "";
+        const playlists = Array.from(new Set(state.data.lessons.map((l) => l.playlist).filter(Boolean)));
+        const currentPlaylist = item.playlist || (state.filters.playlist !== "ALL" ? state.filters.playlist : (playlists[0] || ""));
+        const isCustomPlaylist = !playlists.includes(currentPlaylist);
         fields.innerHTML = `
           <div class="grid-2">
-            <div class="field"><label>Playlist</label><input name="playlist" value="${esc(item.playlist || defaultPlaylist)}" required /></div>
+            <div class="field">
+              <label>Playlist</label>
+              <select name="playlistSelect" onchange="toggleCustomPlaylistInput(this.value)" required>
+                ${playlists.map((p) => `<option value="${esc(p)}" ${currentPlaylist === p ? "selected" : ""}>${esc(p)}</option>`).join("")}
+                <option value="__NEW__" ${isCustomPlaylist ? "selected" : ""}>+ Add Playlist</option>
+              </select>
+            </div>
             <div class="field"><label>Status</label>
               <select name="status">
                 <option value="ON" ${(item.status || "ON") === "ON" ? "selected" : ""}>ON</option>
@@ -1038,8 +1457,18 @@
               </select>
             </div>
           </div>
+          <div class="field" id="customPlaylistRow" style="margin-top:10px; display:${isCustomPlaylist ? "flex" : "none"};">
+            <label>New Playlist Name</label>
+            <input name="playlistCustom" value="${esc(isCustomPlaylist ? currentPlaylist : "")}" placeholder="e.g. JYOTISHA(తెలుగు)-2026" ${isCustomPlaylist ? "required" : ""} />
+          </div>
           <div class="field" style="margin-top:10px;"><label>Lesson Title</label><input name="title" value="${esc(item.title || "")}" required /></div>
-          <div class="field" style="margin-top:10px;"><label>YouTube Video URL</label><input name="videoUrl" value="${esc(item.videoUrl || "")}" placeholder="https://www.youtube.com/watch?v=..." /></div>
+          <div class="field" style="margin-top:10px;">
+            <label>YouTube Video URL</label>
+            <div style="display:flex; gap:6px;">
+              <input name="videoUrl" value="${esc(item.videoUrl || "")}" placeholder="https://www.youtube.com/watch?v=..." onblur="if(this.value && !document.querySelector('#modalForm input[name=title]').value) fetchYoutubeMeta()" />
+              <button type="button" onclick="fetchYoutubeMeta()" title="Auto-fill title &amp; thumbnail from YouTube">✨ Fetch</button>
+            </div>
+          </div>
           <div class="grid-2" style="margin-top:10px;">
             <div class="field"><label>PDF Link</label><input name="pdfLink" value="${esc(item.pdfLink || "")}" /></div>
             <div class="field"><label>DOCX URL</label><input name="docxUrl" value="${esc(item.docxUrl || "")}" /></div>
@@ -1066,6 +1495,16 @@
       document.getElementById("modalBackdrop").classList.add("open");
     }
 
+    function toggleCustomPlaylistInput(val) {
+      const row = document.getElementById("customPlaylistRow");
+      const input = row && row.querySelector('input[name="playlistCustom"]');
+      if (!row || !input) return;
+      const isNew = val === "__NEW__";
+      row.style.display = isNew ? "flex" : "none";
+      input.required = isNew;
+      if (isNew) input.focus();
+    }
+
     function closeModal() {
       document.getElementById("modalBackdrop").classList.remove("open");
     }
@@ -1088,7 +1527,13 @@
         };
       } else if (key === "lessons") {
         const ytId = extractYtId(raw.videoUrl.trim());
-        const playlist = raw.playlist.trim();
+        const playlist = raw.playlistSelect === "__NEW__"
+          ? (raw.playlistCustom || "").trim()
+          : (raw.playlistSelect || "").trim();
+        if (!playlist) {
+          showToast("Please enter a playlist name.", "err");
+          return;
+        }
         obj = {
           id: raw.id.trim() || (ytId ? `${playlist}_${ytId}` : `${playlist}_${Date.now()}`),
           playlist,
