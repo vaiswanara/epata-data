@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T16:47:14.762Z",
+  "generatedAt": "2026-12-06T16:47:41.749Z",
   "presets": [
     {
       "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
@@ -43,34 +43,14 @@
       "hash": "8a3ccbdabe84"
     },
     {
-      "id": "muhurtha-finder:Gruhaarambha/Gruhaarambha",
+      "id": "muhurtha-finder:default",
       "module": "muhurtha-finder",
-      "subCategory": "Gruhaarambha",
-      "name": "Gruhaarambha",
-      "fileName": "Gruhaarambha.json",
-      "path": "Muhurtha-Finder/Preset/Gruhaarambha/Gruhaarambha.json",
-      "isDefault": false,
-      "hash": "c376a3171fcb"
-    },
-    {
-      "id": "muhurtha-finder:Gruhapravesha/Gruhapravesha",
-      "module": "muhurtha-finder",
-      "subCategory": "Gruhapravesha",
-      "name": "Gruhapravesha",
-      "fileName": "Gruhapravesha.json",
-      "path": "Muhurtha-Finder/Preset/Gruhapravesha/Gruhapravesha.json",
-      "isDefault": false,
-      "hash": "971fd4d2d42d"
-    },
-    {
-      "id": "muhurtha-finder:Upanayana/Upanayana",
-      "module": "muhurtha-finder",
-      "subCategory": "Upanayana",
-      "name": "Upanayana",
-      "fileName": "Upanayana.json",
-      "path": "Muhurtha-Finder/Preset/Upanayana/Upanayana.json",
-      "isDefault": false,
-      "hash": "c23c3cca7383"
+      "subCategory": "General",
+      "name": "Panchanga_Shudhi",
+      "fileName": "default.json",
+      "path": "Muhurtha-Finder/Preset/default.json",
+      "isDefault": true,
+      "hash": "c8016011c8eb"
     },
     {
       "id": "muhurtha-finder:Vivaaha/Marriage-Simple",
@@ -93,14 +73,34 @@
       "hash": "dc3f528cc3e5"
     },
     {
-      "id": "muhurtha-finder:default",
+      "id": "muhurtha-finder:Upanayana/Upanayana",
       "module": "muhurtha-finder",
-      "subCategory": "General",
-      "name": "Panchanga_Shudhi",
-      "fileName": "default.json",
-      "path": "Muhurtha-Finder/Preset/default.json",
-      "isDefault": true,
-      "hash": "c8016011c8eb"
+      "subCategory": "Upanayana",
+      "name": "Upanayana",
+      "fileName": "Upanayana.json",
+      "path": "Muhurtha-Finder/Preset/Upanayana/Upanayana.json",
+      "isDefault": false,
+      "hash": "bed0a785783a"
+    },
+    {
+      "id": "muhurtha-finder:Gruhapravesha/Gruhapravesha",
+      "module": "muhurtha-finder",
+      "subCategory": "Gruhapravesha",
+      "name": "Gruhapravesha",
+      "fileName": "Gruhapravesha.json",
+      "path": "Muhurtha-Finder/Preset/Gruhapravesha/Gruhapravesha.json",
+      "isDefault": false,
+      "hash": "d42951279157"
+    },
+    {
+      "id": "muhurtha-finder:Gruhaarambha/Gruhaarambha",
+      "module": "muhurtha-finder",
+      "subCategory": "Gruhaarambha",
+      "name": "Gruhaarambha",
+      "fileName": "Gruhaarambha.json",
+      "path": "Muhurtha-Finder/Preset/Gruhaarambha/Gruhaarambha.json",
+      "isDefault": false,
+      "hash": "d50448bc2d68"
     },
     {
       "id": "match-finder:default",
