@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T13:50:27.104Z",
+  "generatedAt": "2026-12-06T16:34:24.658Z",
   "presets": [
     {
       "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
@@ -23,24 +23,74 @@
       "hash": "d5377c1a6d13"
     },
     {
-      "id": "jataka-analyzer:Lagna/default",
+      "id": "jataka-analyzer:Lagna/Lagna",
       "module": "jataka-analyzer",
       "subCategory": "Lagna",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Jataka-analyzer/Preset/Lagna/default.json",
+      "name": "Lagna",
+      "fileName": "Lagna.json",
+      "path": "Jataka-analyzer/Preset/Lagna/Lagna.json",
       "isDefault": false,
       "hash": "70c19b2acbf0"
     },
     {
-      "id": "jataka-analyzer:Marriage/default",
+      "id": "jataka-analyzer:Marriage/kalatra",
       "module": "jataka-analyzer",
       "subCategory": "Marriage",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Jataka-analyzer/Preset/Marriage/default.json",
+      "name": "Kalatra",
+      "fileName": "kalatra.json",
+      "path": "Jataka-analyzer/Preset/Marriage/kalatra.json",
       "isDefault": false,
       "hash": "8a3ccbdabe84"
+    },
+    {
+      "id": "muhurtha-finder:Gruhaarambha/Gruhaarambha",
+      "module": "muhurtha-finder",
+      "subCategory": "Gruhaarambha",
+      "name": "Gruhaarambha",
+      "fileName": "Gruhaarambha.json",
+      "path": "Muhurtha-Finder/Preset/Gruhaarambha/Gruhaarambha.json",
+      "isDefault": false,
+      "hash": "d50448bc2d68"
+    },
+    {
+      "id": "muhurtha-finder:Gruhapravesha/Gruhapravesha",
+      "module": "muhurtha-finder",
+      "subCategory": "Gruhapravesha",
+      "name": "Gruhapravesha",
+      "fileName": "Gruhapravesha.json",
+      "path": "Muhurtha-Finder/Preset/Gruhapravesha/Gruhapravesha.json",
+      "isDefault": false,
+      "hash": "d42951279157"
+    },
+    {
+      "id": "muhurtha-finder:Upanayana/Upanayana",
+      "module": "muhurtha-finder",
+      "subCategory": "Upanayana",
+      "name": "Upanayana",
+      "fileName": "Upanayana.json",
+      "path": "Muhurtha-Finder/Preset/Upanayana/Upanayana.json",
+      "isDefault": false,
+      "hash": "bed0a785783a"
+    },
+    {
+      "id": "muhurtha-finder:Vivaaha/Marriage-Simple",
+      "module": "muhurtha-finder",
+      "subCategory": "Vivaaha",
+      "name": "Marriage Simple",
+      "fileName": "Marriage-Simple.json",
+      "path": "Muhurtha-Finder/Preset/Vivaaha/Marriage-Simple.json",
+      "isDefault": false,
+      "hash": "95d3fb503a9d"
+    },
+    {
+      "id": "muhurtha-finder:Vivaaha/Marriage-Strict",
+      "module": "muhurtha-finder",
+      "subCategory": "Vivaaha",
+      "name": "Marriage Strict",
+      "fileName": "Marriage-Strict.json",
+      "path": "Muhurtha-Finder/Preset/Vivaaha/Marriage-Strict.json",
+      "isDefault": false,
+      "hash": "17a96926d460"
     },
     {
       "id": "muhurtha-finder:default",
@@ -51,56 +101,6 @@
       "path": "Muhurtha-Finder/Preset/default.json",
       "isDefault": true,
       "hash": "c8016011c8eb"
-    },
-    {
-      "id": "muhurtha-finder:Marriage/default",
-      "module": "muhurtha-finder",
-      "subCategory": "Marriage",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Muhurtha-Finder/Preset/Marriage/default.json",
-      "isDefault": false,
-      "hash": "95d3fb503a9d"
-    },
-    {
-      "id": "muhurtha-finder:Marriage/Strict-Rule",
-      "module": "muhurtha-finder",
-      "subCategory": "Marriage",
-      "name": "Strict Rule",
-      "fileName": "Strict-Rule.json",
-      "path": "Muhurtha-Finder/Preset/Marriage/Strict-Rule.json",
-      "isDefault": false,
-      "hash": "17a96926d460"
-    },
-    {
-      "id": "muhurtha-finder:Upanayana/default",
-      "module": "muhurtha-finder",
-      "subCategory": "Upanayana",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Muhurtha-Finder/Preset/Upanayana/default.json",
-      "isDefault": false,
-      "hash": "bed0a785783a"
-    },
-    {
-      "id": "muhurtha-finder:Gruhapravesha/default",
-      "module": "muhurtha-finder",
-      "subCategory": "Gruhapravesha",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Muhurtha-Finder/Preset/Gruhapravesha/default.json",
-      "isDefault": false,
-      "hash": "d42951279157"
-    },
-    {
-      "id": "muhurtha-finder:Gruhaarambha/default",
-      "module": "muhurtha-finder",
-      "subCategory": "Gruhaarambha",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Muhurtha-Finder/Preset/Gruhaarambha/default.json",
-      "isDefault": false,
-      "hash": "d50448bc2d68"
     },
     {
       "id": "match-finder:default",
