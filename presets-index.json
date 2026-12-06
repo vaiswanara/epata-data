@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T16:46:41.084Z",
+  "generatedAt": "2026-12-06T16:46:55.093Z",
   "presets": [
     {
       "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
@@ -60,7 +60,7 @@
       "fileName": "Gruhapravesha.json",
       "path": "Muhurtha-Finder/Preset/Gruhapravesha/Gruhapravesha.json",
       "isDefault": false,
-      "hash": "d42951279157"
+      "hash": "971fd4d2d42d"
     },
     {
       "id": "muhurtha-finder:Upanayana/Upanayana",
