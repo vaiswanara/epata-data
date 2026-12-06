@@ -1,0 +1,62 @@
+{
+  "type": "jataka-analyzer-single-profile",
+  "version": 1,
+  "topicId": "preset",
+  "topicLabel": "Preset",
+  "profile": {
+    "id": "preset-career",
+    "label": "Career"
+  },
+  "conditions": {
+    "bhavaRules": {},
+    "customRuleIds": [
+      "sutra-mx8ttrif-xpg7-1",
+      "sutra-mx8ttrif-xpg7-2",
+      "sutra-mx8ttrif-xpg7-3",
+      "sutra-mx8ttrif-xpg7-5",
+      "sutra-mx8ttrif-xpg7-6",
+      "sutra-mx8ttrif-xpg7-7",
+      "sutra-mx8ttrif-xpg7-8",
+      "sutra-mx8ttrif-xpg7-9",
+      "sutra-mx8ttrif-xpg7-11",
+      "sutra-mx8ttrif-xpg7-12",
+      "sutra-mx8ttrif-xpg7-13",
+      "sutra-mx8ttrif-xpg7-14"
+    ],
+    "resultHeaders": [
+      {
+        "id": "header:sutra-mx8ttrif-xpg7-sthaana",
+        "title": "UDYOGA STHAANA BALAM (HOUSE 10)",
+        "level": 1
+      },
+      {
+        "id": "header:sutra-mx8ttrif-xpg7-karaka",
+        "title": "UDYOGA KARAKA BALAM (SHANI)",
+        "level": 1
+      },
+      {
+        "id": "header:sutra-mx8ttrif-xpg7-adhipatya",
+        "title": "UDYOGA ADHIPATYA BALAM (L10)",
+        "level": 1
+      }
+    ],
+    "resultOrder": [
+      "header:sutra-mx8ttrif-xpg7-sthaana",
+      "custom-sutra-mx8ttrif-xpg7-1",
+      "custom-sutra-mx8ttrif-xpg7-2",
+      "header:sutra-mx8ttrif-xpg7-karaka",
+      "custom-sutra-mx8ttrif-xpg7-3",
+      "custom-sutra-mx8ttrif-xpg7-5",
+      "custom-sutra-mx8ttrif-xpg7-6",
+      "custom-sutra-mx8ttrif-xpg7-7",
+      "custom-sutra-mx8ttrif-xpg7-8",
+      "header:sutra-mx8ttrif-xpg7-adhipatya",
+      "custom-sutra-mx8ttrif-xpg7-9",
+      "custom-sutra-mx8ttrif-xpg7-11",
+      "custom-sutra-mx8ttrif-xpg7-12",
+      "custom-sutra-mx8ttrif-xpg7-13",
+      "custom-sutra-mx8ttrif-xpg7-14"
+    ]
+  },
+  "customRules": []
+}
