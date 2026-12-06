@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T07:35:17.841Z",
+  "generatedAt": "2026-12-06T07:35:40.906Z",
   "presets": [
     {
       "id": "jataka-analyzer:Career/career2",
@@ -11,16 +11,6 @@
       "path": "Jataka-analyzer/Preset/Career/career2.json",
       "isDefault": false,
       "hash": "73ef3bbb4ae3"
-    },
-    {
-      "id": "jataka-analyzer:Career/default",
-      "module": "jataka-analyzer",
-      "subCategory": "Career",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Jataka-analyzer/Preset/Career/default.json",
-      "isDefault": false,
-      "hash": "a331fdf821a4"
     },
     {
       "id": "jataka-analyzer:Lagna/Birth_Time_Checker",
