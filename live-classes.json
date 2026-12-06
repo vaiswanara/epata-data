@@ -1,16 +1,30 @@
 [
   {
-    "id": "62377c2e497223c9baba7cd8",
+    "id": "live-1796518991554",
     "title": "Jyotisha(Telugu)2025",
-    "start": 1795962600000,
-    "end": 1795966200000,
+    "start": 1796567400000,
+    "end": 1796571000000,
     "meetUrl": "https://meet.google.com/yee-uppj-for"
   },
   {
-    "id": "62377c2e497223c9baba7cd9",
+    "id": "live-1796519002729",
     "title": "ManaShaastra(Kannada)2023",
-    "start": 1796436000000,
-    "end": 1796439600000,
+    "start": 1797040800000,
+    "end": 1797044400000,
+    "meetUrl": "https://meet.google.com/yee-uppj-for"
+  },
+  {
+    "id": "62377c2e497223c9baba7cd8",
+    "title": "Jyotisha(Kannada)2025",
+    "start": 1797172200000,
+    "end": 1797262200000,
+    "meetUrl": "https://meet.google.com/yee-uppj-for"
+  },
+  {
+    "id": "live-1796518999135",
+    "title": "Jyotisha(Telugu)2025",
+    "start": 1797172200000,
+    "end": 1797175800000,
     "meetUrl": "https://meet.google.com/yee-uppj-for"
   }
 ]
