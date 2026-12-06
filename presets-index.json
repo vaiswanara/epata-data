@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T09:07:15.516Z",
+  "generatedAt": "2026-12-06T09:28:19.304Z",
   "presets": [
     {
       "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
@@ -41,16 +41,6 @@
       "path": "Jataka-analyzer/Preset/Marriage/default.json",
       "isDefault": false,
       "hash": "8a3ccbdabe84"
-    },
-    {
-      "id": "muhurtha-finder:General",
-      "module": "muhurtha-finder",
-      "subCategory": "General",
-      "name": "General",
-      "fileName": "General.json",
-      "path": "Muhurtha-Finder/Preset/General.json",
-      "isDefault": false,
-      "hash": "9271de0d0862"
     },
     {
       "id": "muhurtha-finder:Gruhaarambha/default",
