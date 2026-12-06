@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T07:49:36.170Z",
+  "generatedAt": "2026-12-06T07:52:57.177Z",
   "presets": [
     {
-      "id": "jataka-analyzer:BPHS-RS-V1-C013-Profile",
+      "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
       "module": "jataka-analyzer",
-      "subCategory": "General",
+      "subCategory": "BPHS",
       "name": "BPHS RS V1 C013 Profile",
       "fileName": "BPHS-RS-V1-C013-Profile.json",
-      "path": "Jataka-analyzer/Preset/BPHS-RS-V1-C013-Profile.json",
+      "path": "Jataka-analyzer/Preset/BPHS/BPHS-RS-V1-C013-Profile.json",
       "isDefault": false,
       "hash": "d369cd2203a8"
     },
