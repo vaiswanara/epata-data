@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T16:46:55.093Z",
+  "generatedAt": "2026-12-06T16:47:14.762Z",
   "presets": [
     {
       "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
@@ -70,7 +70,7 @@
       "fileName": "Upanayana.json",
       "path": "Muhurtha-Finder/Preset/Upanayana/Upanayana.json",
       "isDefault": false,
-      "hash": "bed0a785783a"
+      "hash": "c23c3cca7383"
     },
     {
       "id": "muhurtha-finder:Vivaaha/Marriage-Simple",
