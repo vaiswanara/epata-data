@@ -304,6 +304,74 @@
       flex-shrink: 0;
     }
 
+    .preset-editor-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .preset-editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preset-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .preset-field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .preset-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .preset-editor-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preset-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .preset-pill.mod {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .preset-pill.def {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
     .status-toast {
       padding: 10px 14px;
       border-radius: 8px;
@@ -1790,43 +1858,36 @@
       ]));
 
       const uploadCard = `
-        <div class="item" style="flex-direction:column; gap:12px; background:var(--bg); border-style:dashed;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <strong>${state.editingPresetPath ? `✏️ Editing: <code>${esc(state.editingPresetPath)}</code>` : "🚀 Push New / Update Preset JSON"}</strong>
+        <div class="preset-editor-card">
+          <div class="preset-editor-header">
+            <div>
+              <strong>${state.editingPresetPath ? `✏️ Editing: <code>${esc(state.editingPresetPath)}</code>` : `🚀 Push New / Update Preset`}</strong>
+              <span class="preset-pill mod">${esc(modSelect)}</span>
+            </div>
             ${state.editingPresetPath
               ? `<button type="button" onclick="resetPresetEditor()">✕ Cancel Edit</button>`
-              : `<span class="hint">Uploads to <code>&lt;Module&gt;/Preset/&lt;Sub-category&gt;/&lt;file&gt;.json</code></span>`}
+              : `<span class="hint">Target: <code>${esc(modSelect)}/Preset/&lt;Sub-category&gt;/&lt;file&gt;.json</code></span>`}
           </div>
-          <div class="row" style="width:100%;">
-            <div>
-              <label style="font-size:12px; color:var(--muted);">Module</label>
-              <select id="presetModule" onchange="onFormModuleChanged(this.value)">
-                <option value="Jataka-analyzer" ${modSelect === "Jataka-analyzer" ? "selected" : ""}>Jataka-analyzer</option>
-                <option value="Muhurtha-Finder" ${modSelect === "Muhurtha-Finder" ? "selected" : ""}>Muhurtha-Finder</option>
-                <option value="Match-Finder" ${modSelect === "Match-Finder" ? "selected" : ""}>Match-Finder</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:12px; color:var(--muted);">Sub-category</label>
+          <div class="preset-editor-grid">
+            <div class="preset-field">
+              <label for="presetSubCategorySelect">Sub-category</label>
               <select id="presetSubCategorySelect" onchange="toggleCustomSubCategory()">
                 ${existingSubs.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("")}
                 <option value="__new__">+ New Sub-category...</option>
               </select>
-              <input id="presetSubCategoryCustom" placeholder="Enter new sub-category (e.g. Vivaaha)" style="display:none; margin-top:6px;" />
+              <input id="presetSubCategoryCustom" placeholder="Enter new sub-category (e.g. Vivaaha)" style="display:none; margin-top:4px;" />
             </div>
-          </div>
-          <div class="row" style="width:100%;">
-            <div>
-              <label style="font-size:12px; color:var(--muted);">Display Name (shown in App)</label>
+            <div class="preset-field">
+              <label for="presetDisplayName">Display Name (shown in App)</label>
               <input id="presetDisplayName" placeholder="e.g. 1. Lagna or Vivaaha Simple" />
             </div>
-            <div>
-              <label style="font-size:12px; color:var(--muted);">File Name (.json)</label>
+            <div class="preset-field">
+              <label for="presetFileName">File Name (.json)</label>
               <input id="presetFileName" value="default.json" placeholder="e.g. default.json or vivaaha-simple.json" />
             </div>
           </div>
-          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <input type="file" id="presetJsonFile" accept=".json,application/json" onchange="handlePresetFileInput(event)" style="width:auto;" />
+          <div class="preset-editor-actions">
+            <input type="file" id="presetJsonFile" accept=".json,application/json" onchange="handlePresetFileInput(event)" style="width:auto; padding:6px;" />
             <button type="button" class="success" onclick="pushPresetFile()">🚀 Push Preset</button>
           </div>
           <textarea id="presetJsonContent" rows="4" placeholder="Select a .json file above or paste preset JSON here..." style="font-family:monospace; font-size:12px;"></textarea>
@@ -1834,18 +1895,19 @@
       `;
 
       const listHtml = list.length === 0
-        ? `<div class="empty">No presets found in <code>presets-index.json</code>. Upload one above!</div>`
+        ? `<div class="empty">No presets found for <strong>${esc(modSelect)}</strong>. Upload one above!</div>`
         : list.map((p, idx) => `
-          <div class="item">
+          <div class="item-row">
             <div class="item-main">
               <div class="item-title">
                 <span>${esc(p.name)}</span>
-                <span class="pill ok">${esc(p.module)}</span>
-                <span class="pill">${esc(p.subCategory || "General")}</span>
-                ${p.isDefault ? `<span class="pill warn">Default</span>` : ""}
+                <span class="preset-pill">${esc(p.subCategory || "General")}</span>
+                ${p.isDefault ? `<span class="preset-pill def">Default</span>` : ""}
               </div>
               <div class="item-meta">
-                <code>${esc(p.path)}</code> &middot; hash: <code>${esc(p.hash)}</code>
+                <code>${esc(p.path)}</code>
+                <span>&middot;</span>
+                <span>hash: <code>${esc(p.hash)}</code></span>
               </div>
             </div>
             <div class="item-actions">
@@ -1860,28 +1922,21 @@
       container.innerHTML = uploadCard + listHtml;
     }
 
-    function onFormModuleChanged(modDir) {
-      const dirToKey = {
-        "Jataka-analyzer": "jataka-analyzer",
-        "Muhurtha-Finder": "muhurtha-finder",
-        "Match-Finder": "match-finder",
+    function getSelectedPresetModuleDir() {
+      const keyToDir = {
+        "jataka-analyzer": "Jataka-analyzer",
+        "muhurtha-finder": "Muhurtha-Finder",
+        "match-finder": "Match-Finder",
       };
-      state.filters.presetModule = dirToKey[modDir] || "jataka-analyzer";
-      renderFilters();
-      renderList();
+      return keyToDir[state.filters.presetModule || "jataka-analyzer"] || "Jataka-analyzer";
     }
 
     function refreshPresetSubCategories(selectedValue) {
-      const modSelect = document.getElementById("presetModule").value;
-      const modKeyMap = {
-        "Jataka-analyzer": "jataka-analyzer",
-        "Muhurtha-Finder": "muhurtha-finder",
-        "Match-Finder": "match-finder",
-      };
+      const modKey = state.filters.presetModule || "jataka-analyzer";
       const existingSubs = Array.from(new Set([
         "General",
         ...state.presets
-          .filter((p) => p.module === modKeyMap[modSelect] && p.subCategory)
+          .filter((p) => p.module === modKey && p.subCategory)
           .map((p) => p.subCategory),
       ]));
       const sel = document.getElementById("presetSubCategorySelect");
@@ -1935,13 +1990,18 @@
       try {
         const parsed = JSON.parse(text);
         if (parsed.type === "jataka-analyzer-single-profile" || Array.isArray(parsed.topics)) {
-        docetElementById("presetModule").value = "Jataka-analyzer";
+          state.filters.presetModule = "jataka-analyzer";
         } else if (parsed.type === "muhurtha-finder-settings") {
-          document.getElementById("presetModule").value = "Muhurtha-Finder";
+          state.filters.presetModule = "muhurtha-finder";
         } else if (parsed.type === "match-profiles-backup" || parsed.rules) {
-          document.getElementById("presetModule").value = "Match-Finder";
+          state.filters.presetModule = "match-finder";
         }
-        refreshPresetSubCategories();
+        renderFilters();
+        renderList();
+        document.getElementById("presetJsonContent").value = text;
+        if (file.name) {
+          document.getElementById("presetFileName").value = file.name.endsWith(".json") ? file.name : `${file.name}.json`;
+        }
         const detectedName = extractPresetDisplayName(parsed);
         if (detectedName) {
           document.getElementById("presetDisplayName").value = detectedName;
@@ -1962,7 +2022,7 @@
     }
 
     async function pushPresetFile() {
-      const mod = document.getElementById("presetModule").value.trim();
+      const mod = getSelectedPresetModuleDir();
       const subSel = document.getElementById("presetSubCategorySelect").value;
       const subRaw = subSel === "__new__"
         ? document.getElementById("presetSubCategoryCustom").value.trim()
@@ -2082,12 +2142,18 @@
 
         const parts = relPath.split("/");
         const mod = parts[0] || "Jataka-analyzer";
+        const dirToKey = {
+          "Jataka-analyzer": "jataka-analyzer",
+          "Muhurtha-Finder": "muhurtha-finder",
+          "Match-Finder": "match-finder",
+        };
         const fileName = parts[parts.length - 1] || "default.json";
         const subCategory = parts.length > 3 ? parts.slice(2, -1).join("/") : "General";
 
+        state.filters.presetModule = dirToKey[mod] || "jataka-analyzer";
         state.editingPresetPath = relPath;
+        renderFilters();
         renderList();
-        document.getElementById("presetModule").value = mod;
         refreshPresetSubCategories(subCategory);
         document.getElementById("presetFileName").value = fileName;
         document.getElementById("presetJsonContent").value = raw;
