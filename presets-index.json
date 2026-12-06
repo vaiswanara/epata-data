@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T07:43:43.676Z",
+  "generatedAt": "2026-12-06T07:49:36.170Z",
   "presets": [
     {
-      "id": "jataka-analyzer:Lagna/default",
+      "id": "jataka-analyzer:BPHS-RS-V1-C013-Profile",
       "module": "jataka-analyzer",
-      "subCategory": "Lagna",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Jataka-analyzer/Preset/Lagna/default.json",
+      "subCategory": "General",
+      "name": "BPHS RS V1 C013 Profile",
+      "fileName": "BPHS-RS-V1-C013-Profile.json",
+      "path": "Jataka-analyzer/Preset/BPHS-RS-V1-C013-Profile.json",
       "isDefault": false,
-      "hash": "70c19b2acbf0"
+      "hash": "d369cd2203a8"
     },
     {
       "id": "jataka-analyzer:Lagna/Birth_Time_Checker",
@@ -20,7 +20,17 @@
       "fileName": "Birth_Time_Checker.json",
       "path": "Jataka-analyzer/Preset/Lagna/Birth_Time_Checker.json",
       "isDefault": false,
-      "hash": "79973cfadc44"
+      "hash": "d5377c1a6d13"
+    },
+    {
+      "id": "jataka-analyzer:Lagna/default",
+      "module": "jataka-analyzer",
+      "subCategory": "Lagna",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Jataka-analyzer/Preset/Lagna/default.json",
+      "isDefault": false,
+      "hash": "70c19b2acbf0"
     },
     {
       "id": "jataka-analyzer:Marriage/default",
