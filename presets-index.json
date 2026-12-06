@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T07:36:02.649Z",
+  "generatedAt": "2026-12-06T07:36:41.973Z",
   "presets": [
     {
       "id": "jataka-analyzer:Lagna/Birth_Time_Checker",
@@ -20,7 +20,7 @@
       "fileName": "default.json",
       "path": "Jataka-analyzer/Preset/Lagna/default.json",
       "isDefault": false,
-      "hash": "d4c8d6d756cd"
+      "hash": "70c19b2acbf0"
     },
     {
       "id": "jataka-analyzer:Marriage/default",
