@@ -1,7 +1,37 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T06:29:49.203Z",
+  "generatedAt": "2026-12-06T06:45:33.758Z",
   "presets": [
+    {
+      "id": "jataka-analyzer:1_Lagna/Birth_Time_Checker",
+      "module": "jataka-analyzer",
+      "subCategory": "1_Lagna",
+      "name": "Birth Time Checker",
+      "fileName": "Birth_Time_Checker.json",
+      "path": "Jataka-analyzer/Preset/1_Lagna/Birth_Time_Checker.json",
+      "isDefault": false,
+      "hash": "79973cfadc44"
+    },
+    {
+      "id": "jataka-analyzer:1_Lagna/default",
+      "module": "jataka-analyzer",
+      "subCategory": "1_Lagna",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Jataka-analyzer/Preset/1_Lagna/default.json",
+      "isDefault": false,
+      "hash": "54b1b1134edc"
+    },
+    {
+      "id": "jataka-analyzer:5_Marriage/default",
+      "module": "jataka-analyzer",
+      "subCategory": "5_Marriage",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Jataka-analyzer/Preset/5_Marriage/default.json",
+      "isDefault": false,
+      "hash": "e6bbea5168a7"
+    },
     {
       "id": "muhurtha-finder:default",
       "module": "muhurtha-finder",
