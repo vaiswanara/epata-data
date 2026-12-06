@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T09:02:06.198Z",
+  "generatedAt": "2026-12-06T09:07:15.516Z",
   "presets": [
     {
       "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
@@ -43,14 +43,64 @@
       "hash": "8a3ccbdabe84"
     },
     {
-      "id": "muhurtha-finder:Marriage/ejataka-profile-marriage-default",
+      "id": "muhurtha-finder:General",
+      "module": "muhurtha-finder",
+      "subCategory": "General",
+      "name": "General",
+      "fileName": "General.json",
+      "path": "Muhurtha-Finder/Preset/General.json",
+      "isDefault": false,
+      "hash": "9271de0d0862"
+    },
+    {
+      "id": "muhurtha-finder:Gruhaarambha/default",
+      "module": "muhurtha-finder",
+      "subCategory": "Gruhaarambha",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Muhurtha-Finder/Preset/Gruhaarambha/default.json",
+      "isDefault": false,
+      "hash": "d50448bc2d68"
+    },
+    {
+      "id": "muhurtha-finder:Gruhapravesha/default",
+      "module": "muhurtha-finder",
+      "subCategory": "Gruhapravesha",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Muhurtha-Finder/Preset/Gruhapravesha/default.json",
+      "isDefault": false,
+      "hash": "d42951279157"
+    },
+    {
+      "id": "muhurtha-finder:Marriage/Strict-Rule",
       "module": "muhurtha-finder",
       "subCategory": "Marriage",
-      "name": "Ejataka Profile Marriage Default",
-      "fileName": "ejataka-profile-marriage-default.json",
-      "path": "Muhurtha-Finder/Preset/Marriage/ejataka-profile-marriage-default.json",
+      "name": "Strict Rule",
+      "fileName": "Strict-Rule.json",
+      "path": "Muhurtha-Finder/Preset/Marriage/Strict-Rule.json",
       "isDefault": false,
-      "hash": "db90910cc4cd"
+      "hash": "17a96926d460"
+    },
+    {
+      "id": "muhurtha-finder:Marriage/default",
+      "module": "muhurtha-finder",
+      "subCategory": "Marriage",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Muhurtha-Finder/Preset/Marriage/default.json",
+      "isDefault": false,
+      "hash": "95d3fb503a9d"
+    },
+    {
+      "id": "muhurtha-finder:Upanayana/default",
+      "module": "muhurtha-finder",
+      "subCategory": "Upanayana",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Muhurtha-Finder/Preset/Upanayana/default.json",
+      "isDefault": false,
+      "hash": "bed0a785783a"
     },
     {
       "id": "muhurtha-finder:default",
