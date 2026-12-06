@@ -1,17 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T07:52:57.177Z",
+  "generatedAt": "2026-12-06T07:53:34.084Z",
   "presets": [
-    {
-      "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
-      "module": "jataka-analyzer",
-      "subCategory": "BPHS",
-      "name": "BPHS RS V1 C013 Profile",
-      "fileName": "BPHS-RS-V1-C013-Profile.json",
-      "path": "Jataka-analyzer/Preset/BPHS/BPHS-RS-V1-C013-Profile.json",
-      "isDefault": false,
-      "hash": "d369cd2203a8"
-    },
     {
       "id": "jataka-analyzer:Lagna/Birth_Time_Checker",
       "module": "jataka-analyzer",
@@ -41,6 +31,16 @@
       "path": "Jataka-analyzer/Preset/Marriage/default.json",
       "isDefault": false,
       "hash": "8a3ccbdabe84"
+    },
+    {
+      "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
+      "module": "jataka-analyzer",
+      "subCategory": "BPHS",
+      "name": "BPHS RS V1 C013 Profile",
+      "fileName": "BPHS-RS-V1-C013-Profile.json",
+      "path": "Jataka-analyzer/Preset/BPHS/BPHS-RS-V1-C013-Profile.json",
+      "isDefault": false,
+      "hash": "d369cd2203a8"
     },
     {
       "id": "muhurtha-finder:default",
