@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T09:51:37.916Z",
+  "generatedAt": "2026-12-06T13:49:27.892Z",
   "presets": [
     {
       "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
@@ -43,34 +43,14 @@
       "hash": "8a3ccbdabe84"
     },
     {
-      "id": "muhurtha-finder:Gruhaarambha/default",
+      "id": "muhurtha-finder:default",
       "module": "muhurtha-finder",
-      "subCategory": "Gruhaarambha",
-      "name": "Default",
+      "subCategory": "General",
+      "name": "Panchanga_Shudhi",
       "fileName": "default.json",
-      "path": "Muhurtha-Finder/Preset/Gruhaarambha/default.json",
-      "isDefault": false,
-      "hash": "d50448bc2d68"
-    },
-    {
-      "id": "muhurtha-finder:Gruhapravesha/default",
-      "module": "muhurtha-finder",
-      "subCategory": "Gruhapravesha",
-      "name": "Default",
-      "fileName": "default.json",
-      "path": "Muhurtha-Finder/Preset/Gruhapravesha/default.json",
-      "isDefault": false,
-      "hash": "d42951279157"
-    },
-    {
-      "id": "muhurtha-finder:Marriage/Strict-Rule",
-      "module": "muhurtha-finder",
-      "subCategory": "Marriage",
-      "name": "Strict Rule",
-      "fileName": "Strict-Rule.json",
-      "path": "Muhurtha-Finder/Preset/Marriage/Strict-Rule.json",
-      "isDefault": false,
-      "hash": "17a96926d460"
+      "path": "Muhurtha-Finder/Preset/default.json",
+      "isDefault": true,
+      "hash": "c8016011c8eb"
     },
     {
       "id": "muhurtha-finder:Marriage/default",
@@ -83,6 +63,16 @@
       "hash": "95d3fb503a9d"
     },
     {
+      "id": "muhurtha-finder:Marriage/Strict-Rule",
+      "module": "muhurtha-finder",
+      "subCategory": "Marriage",
+      "name": "Strict Rule",
+      "fileName": "Strict-Rule.json",
+      "path": "Muhurtha-Finder/Preset/Marriage/Strict-Rule.json",
+      "isDefault": false,
+      "hash": "17a96926d460"
+    },
+    {
       "id": "muhurtha-finder:Upanayana/default",
       "module": "muhurtha-finder",
       "subCategory": "Upanayana",
@@ -93,14 +83,24 @@
       "hash": "bed0a785783a"
     },
     {
-      "id": "muhurtha-finder:default",
+      "id": "muhurtha-finder:Gruhapravesha/default",
       "module": "muhurtha-finder",
-      "subCategory": "General",
-      "name": "Panchanga_Shudhi",
+      "subCategory": "Gruhapravesha",
+      "name": "Default",
       "fileName": "default.json",
-      "path": "Muhurtha-Finder/Preset/default.json",
-      "isDefault": true,
-      "hash": "c8016011c8eb"
+      "path": "Muhurtha-Finder/Preset/Gruhapravesha/default.json",
+      "isDefault": false,
+      "hash": "d42951279157"
+    },
+    {
+      "id": "muhurtha-finder:Gruhaarambha/default",
+      "module": "muhurtha-finder",
+      "subCategory": "Gruhaarambha",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Muhurtha-Finder/Preset/Gruhaarambha/default.json",
+      "isDefault": false,
+      "hash": "d50448bc2d68"
     },
     {
       "id": "match-finder:default",
