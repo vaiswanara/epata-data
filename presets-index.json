@@ -5,7 +5,7 @@
     {
       "id": "jataka-analyzer:1_Lagna/Birth_Time_Checker",
       "module": "jataka-analyzer",
-      "subCategory": "1_Lagna",
+      "subCategory": "Lagna",
       "name": "Birth Time Checker",
       "fileName": "Birth_Time_Checker.json",
       "path": "Jataka-analyzer/Preset/1_Lagna/Birth_Time_Checker.json",
@@ -15,7 +15,7 @@
     {
       "id": "jataka-analyzer:1_Lagna/default",
       "module": "jataka-analyzer",
-      "subCategory": "1_Lagna",
+      "subCategory": "Lagna",
       "name": "Default",
       "fileName": "default.json",
       "path": "Jataka-analyzer/Preset/1_Lagna/default.json",
@@ -25,7 +25,7 @@
     {
       "id": "jataka-analyzer:5_Marriage/default",
       "module": "jataka-analyzer",
-      "subCategory": "5_Marriage",
+      "subCategory": "Marriage",
       "name": "Default",
       "fileName": "default.json",
       "path": "Jataka-analyzer/Preset/5_Marriage/default.json",
