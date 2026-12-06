@@ -1,0 +1,4079 @@
+{
+  "type": "jataka-analyzer-single-profile",
+  "version": 1,
+  "topicId": "preset",
+  "topicLabel": "Preset",
+  "profile": {
+    "id": "preset-career",
+    "label": "3. Career"
+  },
+  "conditions": {
+    "bhavaRules": {},
+    "customRuleIds": [
+      "sutra-mwx1pugg-74fz-1",
+      "sutra-mwx1pugg-74fz-2",
+      "sutra-mwx1pugg-74fz-3",
+      "sutra-mwx1pugg-74fz-4",
+      "sutra-mwx1pugg-74fz-5",
+      "sutra-mwx1pugg-74fz-6",
+      "sutra-mwx1pugg-74fz-7",
+      "sutra-mwx1pugg-74fz-8",
+      "sutra-mwx1pugg-74fz-9",
+      "sutra-mwx1pugg-74fz-10",
+      "sutra-mwx1pugg-74fz-11",
+      "sutra-mwx1pugg-74fz-12",
+      "sutra-mwx1pugg-74fz-13",
+      "sutra-mwx1pugg-74fz-14"
+    ],
+    "resultHeaders": [
+      {
+        "id": "header:sutra-mwx1pugg-74fz-sthaana",
+        "title": "UDYOGA STHAANA BALAM (HOUSE 10)",
+        "level": 1
+      },
+      {
+        "id": "header:sutra-mwx1pugg-74fz-karaka",
+        "title": "UDYOGA KARAKA BALAM (SHANI)",
+        "level": 1
+      },
+      {
+        "id": "header:sutra-mwx1pugg-74fz-adhipatya",
+        "title": "UDYOGA ADHIPATYA BALAM (L10)",
+        "level": 1
+      }
+    ],
+    "resultOrder": [
+      "header:sutra-mwx1pugg-74fz-sthaana",
+      "custom-sutra-mwx1pugg-74fz-1",
+      "custom-sutra-mwx1pugg-74fz-2",
+      "header:sutra-mwx1pugg-74fz-karaka",
+      "custom-sutra-mwx1pugg-74fz-3",
+      "custom-sutra-mwx1pugg-74fz-4",
+      "custom-sutra-mwx1pugg-74fz-5",
+      "custom-sutra-mwx1pugg-74fz-6",
+      "custom-sutra-mwx1pugg-74fz-7",
+      "custom-sutra-mwx1pugg-74fz-8",
+      "header:sutra-mwx1pugg-74fz-adhipatya",
+      "custom-sutra-mwx1pugg-74fz-9",
+      "custom-sutra-mwx1pugg-74fz-10",
+      "custom-sutra-mwx1pugg-74fz-11",
+      "custom-sutra-mwx1pugg-74fz-12",
+      "custom-sutra-mwx1pugg-74fz-13",
+      "custom-sutra-mwx1pugg-74fz-14"
+    ]
+  },
+  "customRules": [
+    {
+      "id": "sutra-mwx1mpli-w9k2-1",
+      "name": "Lagna: No Malefics in H1",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Malefics:exclude",
+              "value": 1,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-2",
+      "name": "Lagna: No Malefic Aspect on H1",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:aspect:Malefics:exclude",
+              "value": 1,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-3",
+      "name": "Lagna: Surya Not Debilitated",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-debilitated",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-5",
+      "name": "Lagna: Surya Not in 6, 8, 12",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Sun:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Sun:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Sun:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-6",
+      "name": "Lagna: Surya Not with Malefics",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Sun",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Sun",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Sun",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Sun",
+              "value": "Ketu",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-7",
+      "name": "Lagna: Surya Not Aspected by Malefics",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Saturn",
+              "value": "Sun",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Sun",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Sun",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-8",
+      "name": "Lagna: Surya Not in Enemy Sign",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Sun",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-9",
+      "name": "Lagna: L1 Not Debilitated",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-debilitated",
+              "value": 1,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-10",
+      "name": "Lagna: L1 Not Combust",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:lord:combust",
+              "value": 1,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-11",
+      "name": "Lagna: L1 Not in 6, 8, 12",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:1:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:1:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:1:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-12",
+      "name": "Lagna: L1 Not with Malefics",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-conj-planet:1",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:1",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:1",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:1",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:1",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-13",
+      "name": "Lagna: L1 Not Aspected by Malefics",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect-lord:Saturn",
+              "value": 1,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Mars",
+              "value": 1,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Rahu",
+              "value": 1,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Ketu",
+              "value": 1,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Sun",
+              "value": 1,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1mpli-w9k2-14",
+      "name": "Lagna: L1 Not in Enemy Sign",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-pm-enemy",
+              "value": 1,
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:lord-pm-ge",
+              "value": 1,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-1",
+      "name": "Kalatra: No Malefics in H7",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Malefics:exclude",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-2",
+      "name": "Kalatra: No Malefic Aspect on H7",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:aspect:Malefics:exclude",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-3",
+      "name": "Kalatra: Sukra Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-debilitated",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-4",
+      "name": "Kalatra: Sukra Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:planet:combust",
+              "value": 6,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-5",
+      "name": "Kalatra: Sukra Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-6",
+      "name": "Kalatra: Sukra Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-7",
+      "name": "Kalatra: Sukra Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Saturn",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Sun",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-8",
+      "name": "Kalatra: Sukra Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-9",
+      "name": "Kalatra: L7 Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-debilitated",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-10",
+      "name": "Kalatra: L7 Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:lord:combust",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-11",
+      "name": "Kalatra: L7 Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-12",
+      "name": "Kalatra: L7 Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-13",
+      "name": "Kalatra: L7 Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect-lord:Saturn",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Mars",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Rahu",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Ketu",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Sun",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1peei-i9ig-14",
+      "name": "Kalatra: L7 Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-pm-enemy",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:lord-pm-ge",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-1",
+      "name": "Udyoga: No Malefics in H10",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Malefics:exclude",
+              "value": 10,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-2",
+      "name": "Udyoga: No Malefic Aspect on H10",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:aspect:Malefics:exclude",
+              "value": 10,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-3",
+      "name": "Udyoga: Shani Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-debilitated",
+              "value": "Saturn",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-4",
+      "name": "Udyoga: Shani Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:planet:combust",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-5",
+      "name": "Udyoga: Shani Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Saturn:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Saturn:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Saturn:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-6",
+      "name": "Udyoga: Shani Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Saturn",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Saturn",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Saturn",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Saturn",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-7",
+      "name": "Udyoga: Shani Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Sun",
+              "value": "Saturn",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-8",
+      "name": "Udyoga: Shani Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Saturn",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-9",
+      "name": "Udyoga: L10 Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-debilitated",
+              "value": 10,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-10",
+      "name": "Udyoga: L10 Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:lord:combust",
+              "value": 10,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-11",
+      "name": "Udyoga: L10 Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:10:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:10:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:10:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-12",
+      "name": "Udyoga: L10 Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-conj-planet:10",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:10",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:10",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:10",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:10",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-13",
+      "name": "Udyoga: L10 Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect-lord:Saturn",
+              "value": 10,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Mars",
+              "value": 10,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Rahu",
+              "value": 10,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Ketu",
+              "value": 10,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Sun",
+              "value": 10,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1pugg-74fz-14",
+      "name": "Udyoga: L10 Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-pm-enemy",
+              "value": 10,
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:lord-pm-ge",
+              "value": 10,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-career"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-1",
+      "name": "Kalatra: No Malefics in H7",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Malefics:exclude",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-2",
+      "name": "Kalatra: No Malefic Aspect on H7",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:aspect:Malefics:exclude",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-3",
+      "name": "Kalatra: Sukra Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-debilitated",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-4",
+      "name": "Kalatra: Sukra Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:planet:combust",
+              "value": 6,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-5",
+      "name": "Kalatra: Sukra Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-6",
+      "name": "Kalatra: Sukra Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-7",
+      "name": "Kalatra: Sukra Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Saturn",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Sun",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-8",
+      "name": "Kalatra: Sukra Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-9",
+      "name": "Kalatra: L7 Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-debilitated",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-10",
+      "name": "Kalatra: L7 Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:lord:combust",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-11",
+      "name": "Kalatra: L7 Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-12",
+      "name": "Kalatra: L7 Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-13",
+      "name": "Kalatra: L7 Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect-lord:Saturn",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Mars",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Rahu",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Ketu",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Sun",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qhwe-qfna-14",
+      "name": "Kalatra: L7 Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-pm-enemy",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:lord-pm-ge",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vivaaha"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-1",
+      "name": "Santana: No Malefics in H5",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Malefics:exclude",
+              "value": 5,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-2",
+      "name": "Santana: No Malefic Aspect on H5",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:aspect:Malefics:exclude",
+              "value": 5,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-3",
+      "name": "Santana: Guru Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-debilitated",
+              "value": "Jupiter",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-4",
+      "name": "Santana: Guru Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:planet:combust",
+              "value": 5,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-5",
+      "name": "Santana: Guru Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Jupiter:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Jupiter:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Jupiter:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-6",
+      "name": "Santana: Guru Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-7",
+      "name": "Santana: Guru Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Saturn",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Sun",
+              "value": "Jupiter",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-8",
+      "name": "Santana: Guru Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Jupiter",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-9",
+      "name": "Santana: L5 Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-debilitated",
+              "value": 5,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-10",
+      "name": "Santana: L5 Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:lord:combust",
+              "value": 5,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-11",
+      "name": "Santana: L5 Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:5:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:5:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:5:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-12",
+      "name": "Santana: L5 Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-13",
+      "name": "Santana: L5 Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect-lord:Saturn",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Mars",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Rahu",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Ketu",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Sun",
+              "value": 5,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "sutra-mwx1qr0r-uj9z-14",
+      "name": "Santana: L5 Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-pm-enemy",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:lord-pm-ge",
+              "value": 5,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-santhaana"
+    },
+    {
+      "id": "quick-mwx1vld7-0-xymn",
+      "name": "Lagna: Chandra Not in 6, 8, 12",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Moon:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Moon:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Moon:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "quick-mwx1vld8-1-bpj7",
+      "name": "Lagna: Chandra Not with Malefics",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Moon",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Moon",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Moon",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Moon",
+              "value": "Ketu",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "quick-mwx1vld9-2-y4ek",
+      "name": "Lagna: Chandra Not Aspected by Malefics",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Saturn",
+              "value": "Moon",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Moon",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Moon",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Moon",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "quick-mwx1vld9-3-lkk0",
+      "name": "Lagna: Chandra Not in Enemy Sign",
+      "events": [
+        "preset",
+        "general"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Moon",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Moon",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:default"
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-1",
+      "name": "Kalatra: No Malefics in H7",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Malefics:exclude",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-2",
+      "name": "Kalatra: No Malefic Aspect on H7",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:aspect:Malefics:exclude",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-3",
+      "name": "Kalatra: Sukra Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-debilitated",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-4",
+      "name": "Kalatra: Sukra Not Combust",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:planet:combust",
+              "value": 6,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-5",
+      "name": "Kalatra: Sukra Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Venus:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-6",
+      "name": "Kalatra: Sukra Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Venus",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-7",
+      "name": "Kalatra: Sukra Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Saturn",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Sun",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-8",
+      "name": "Kalatra: Sukra Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Venus",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Venus",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-9",
+      "name": "Kalatra: L7 Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-debilitated",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-10",
+      "name": "Kalatra: L7 Not Combust",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:lord:combust",
+              "value": 7,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-11",
+      "name": "Kalatra: L7 Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:7:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-12",
+      "name": "Kalatra: L7 Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:7",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-13",
+      "name": "Kalatra: L7 Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect-lord:Saturn",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Mars",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Rahu",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Ketu",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Sun",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xn1s-z7ml-14",
+      "name": "Kalatra: L7 Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-vivaaha",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-pm-enemy",
+              "value": 7,
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:lord-pm-ge",
+              "value": 7,
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-1",
+      "name": "Santana: No Malefics in H5",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Malefics:exclude",
+              "value": 5,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-2",
+      "name": "Santana: No Malefic Aspect on H5",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:aspect:Malefics:exclude",
+              "value": 5,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-3",
+      "name": "Santana: Guru Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-debilitated",
+              "value": "Jupiter",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-4",
+      "name": "Santana: Guru Not Combust",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:planet:combust",
+              "value": 5,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-5",
+      "name": "Santana: Guru Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Jupiter:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Jupiter:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Jupiter:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-6",
+      "name": "Santana: Guru Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-7",
+      "name": "Santana: Guru Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Saturn",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Sun",
+              "value": "Jupiter",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-8",
+      "name": "Santana: Guru Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Jupiter",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Jupiter",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-9",
+      "name": "Santana: L5 Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-debilitated",
+              "value": 5,
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-10",
+      "name": "Santana: L5 Not Combust",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:lord:combust",
+              "value": 5,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-11",
+      "name": "Santana: L5 Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:5:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:5:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:5:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-12",
+      "name": "Santana: L5 Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:5",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-13",
+      "name": "Santana: L5 Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect-lord:Saturn",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Mars",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Rahu",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Ketu",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Sun",
+              "value": 5,
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutra-mwx2xx2t-zvjw-14",
+      "name": "Santana: L5 Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "profileKey": "preset:preset-santhaana",
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-pm-enemy",
+              "value": 5,
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:lord-pm-ge",
+              "value": 5,
+              "negate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-mx0jacxe-0-gny4",
+      "name": "Gu from Jr in H3",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:chandra:Jupiter",
+              "value": 4,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-1",
+      "name": "Vidya: No Malefics in H4",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Malefics:exclude",
+              "value": 4,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-2",
+      "name": "Vidya: No Malefic Aspect on H4",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:aspect:Malefics:exclude",
+              "value": 4,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-3",
+      "name": "Vidya: Budha Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-debilitated",
+              "value": "Mercury",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-4",
+      "name": "Vidya: Budha Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:planet:combust",
+              "value": 4,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-5",
+      "name": "Vidya: Budha Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:placement:Mercury:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Mercury:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:placement:Mercury:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-6",
+      "name": "Vidya: Budha Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Mercury",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Mercury",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Mercury",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Mercury",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-conj:Mercury",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-7",
+      "name": "Vidya: Budha Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect:Saturn",
+              "value": "Mercury",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Mars",
+              "value": "Mercury",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Rahu",
+              "value": "Mercury",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Ketu",
+              "value": "Mercury",
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect:Sun",
+              "value": "Mercury",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-8",
+      "name": "Vidya: Budha Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:planet-pm-enemy",
+              "value": "Mercury",
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:planet-pm-ge",
+              "value": "Mercury",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-9",
+      "name": "Vidya: L4 Not Debilitated",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-debilitated",
+              "value": 4,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-10",
+      "name": "Vidya: L4 Not Combust",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:avastha:lord:combust",
+              "value": 4,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-11",
+      "name": "Vidya: L4 Not in 6, 8, 12",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:4:exclude",
+              "value": 6,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:4:exclude",
+              "value": 8,
+              "negate": false
+            },
+            {
+              "field": "bhava:lord_placement:4:exclude",
+              "value": 12,
+              "negate": false
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-12",
+      "name": "Vidya: L4 Not with Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-conj-planet:4",
+              "value": "Saturn",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:4",
+              "value": "Mars",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:4",
+              "value": "Rahu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:4",
+              "value": "Ketu",
+              "negate": true
+            },
+            {
+              "field": "classical:lord-conj-planet:4",
+              "value": "Sun",
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-13",
+      "name": "Vidya: L4 Not Aspected by Malefics",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-aspect-lord:Saturn",
+              "value": 4,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Mars",
+              "value": 4,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Rahu",
+              "value": 4,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Ketu",
+              "value": 4,
+              "negate": true
+            },
+            {
+              "field": "classical:planet-aspect-lord:Sun",
+              "value": 4,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "sutra-mwx1o6or-vu1b-14",
+      "name": "Vidya: L4 Not in Enemy Sign",
+      "events": [
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-pm-enemy",
+              "value": 4,
+              "negate": true
+            },
+            {
+              "field": "classical:dignity:lord-pm-ge",
+              "value": 4,
+              "negate": true
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:preset-vidya"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S001-R01",
+      "name": "Second Lord in Second, Kendra or Trikona",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "any",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 1,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 4,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 7,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 10,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 5,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 9,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S003-R01",
+      "name": "Jupiter as Second Lord in Second House",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:lord-is-planet:2",
+              "value": "Jupiter",
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Jupiter:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S003-R02",
+      "name": "Jupiter conjunct Mars",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:planet-conj:Jupiter",
+              "value": "Mars",
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S004-R01",
+      "name": "Second and Eleventh Lord Exchange",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S004-R02",
+      "name": "Second and Eleventh Lords together in House 1",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 1,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 1,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S004-R03",
+      "name": "Second and Eleventh Lords together in House 4",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 4,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 4,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S004-R04",
+      "name": "Second and Eleventh Lords together in House 7",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 7,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 7,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S004-R05",
+      "name": "Second and Eleventh Lords together in House 10",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 10,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 10,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S004-R06",
+      "name": "Second and Eleventh Lords together in House 5",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 5,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 5,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S004-R07",
+      "name": "Second and Eleventh Lords together in House 9",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 9,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 9,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S002-R01",
+      "name": "Second Lord in Dusthana",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "any",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 6,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 8,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 12,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S007-R01",
+      "name": "Second and Eleventh Lords both Combust",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord-combust",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "classical:dignity:lord-combust",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R01",
+      "name": "Financial Penalty Combination (6, 6)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 6,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 6,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R02",
+      "name": "Financial Penalty Combination (6, 8)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 6,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 8,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R03",
+      "name": "Financial Penalty Combination (6, 12)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 6,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 12,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R04",
+      "name": "Financial Penalty Combination (8, 6)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 8,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 6,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R05",
+      "name": "Financial Penalty Combination (8, 8)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 8,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 8,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R06",
+      "name": "Financial Penalty Combination (8, 12)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 8,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 12,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R07",
+      "name": "Financial Penalty Combination (12, 6)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 12,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 6,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R08",
+      "name": "Financial Penalty Combination (12, 8)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 12,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 8,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S008-R09",
+      "name": "Financial Penalty Combination (12, 12)",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "bhava:lord_placement:2:require",
+              "value": 12,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:lord_placement:11:require",
+              "value": 12,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Mars:require",
+              "value": 11,
+              "negate": false,
+              "chart": "D1"
+            },
+            {
+              "field": "bhava:placement:Rahu:require",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S010-R01",
+      "name": "Second Lord in Own or Exalted Sign",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:dignity:lord",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    },
+    {
+      "id": "BPHS-RS-V1-C013-S012-R01",
+      "name": "Strong Second Lord",
+      "events": [
+        "general",
+        "preset"
+      ],
+      "groups": [
+        {
+          "mode": "all",
+          "clauses": [
+            {
+              "field": "classical:strength:lord-strong",
+              "value": 2,
+              "negate": false,
+              "chart": "D1"
+            }
+          ]
+        }
+      ],
+      "profileKey": "preset:imported-1796482308008-7hgob"
+    }
+  ]
+}
