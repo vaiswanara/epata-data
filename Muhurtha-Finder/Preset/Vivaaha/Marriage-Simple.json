@@ -6,7 +6,7 @@
   "eventLabel": "2. Marriage",
   "profile": {
     "id": "default",
-    "label": "Default",
+    "label": "Marriage-Simple",
     "isBuiltIn": true
   },
   "conditions": {
