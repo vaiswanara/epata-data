@@ -1,17 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T07:42:36.888Z",
+  "generatedAt": "2026-12-06T07:43:43.676Z",
   "presets": [
-    {
-      "id": "jataka-analyzer:Lagna/Birth_Time_Checker",
-      "module": "jataka-analyzer",
-      "subCategory": "Lagna",
-      "name": "Birth Time Checker",
-      "fileName": "Birth_Time_Checker.json",
-      "path": "Jataka-analyzer/Preset/Lagna/Birth_Time_Checker.json",
-      "isDefault": false,
-      "hash": "79973cfadc44"
-    },
     {
       "id": "jataka-analyzer:Lagna/default",
       "module": "jataka-analyzer",
@@ -21,6 +11,16 @@
       "path": "Jataka-analyzer/Preset/Lagna/default.json",
       "isDefault": false,
       "hash": "70c19b2acbf0"
+    },
+    {
+      "id": "jataka-analyzer:Lagna/Birth_Time_Checker",
+      "module": "jataka-analyzer",
+      "subCategory": "Lagna",
+      "name": "Birth Time Checker",
+      "fileName": "Birth_Time_Checker.json",
+      "path": "Jataka-analyzer/Preset/Lagna/Birth_Time_Checker.json",
+      "isDefault": false,
+      "hash": "79973cfadc44"
     },
     {
       "id": "jataka-analyzer:Marriage/default",
