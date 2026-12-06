@@ -1,7 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T07:53:34.084Z",
+  "generatedAt": "2026-12-06T09:02:06.198Z",
   "presets": [
+    {
+      "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
+      "module": "jataka-analyzer",
+      "subCategory": "BPHS",
+      "name": "BPHS RS V1 C013 Profile",
+      "fileName": "BPHS-RS-V1-C013-Profile.json",
+      "path": "Jataka-analyzer/Preset/BPHS/BPHS-RS-V1-C013-Profile.json",
+      "isDefault": false,
+      "hash": "d369cd2203a8"
+    },
     {
       "id": "jataka-analyzer:Lagna/Birth_Time_Checker",
       "module": "jataka-analyzer",
@@ -33,14 +43,14 @@
       "hash": "8a3ccbdabe84"
     },
     {
-      "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
-      "module": "jataka-analyzer",
-      "subCategory": "BPHS",
-      "name": "BPHS RS V1 C013 Profile",
-      "fileName": "BPHS-RS-V1-C013-Profile.json",
-      "path": "Jataka-analyzer/Preset/BPHS/BPHS-RS-V1-C013-Profile.json",
+      "id": "muhurtha-finder:Marriage/ejataka-profile-marriage-default",
+      "module": "muhurtha-finder",
+      "subCategory": "Marriage",
+      "name": "Ejataka Profile Marriage Default",
+      "fileName": "ejataka-profile-marriage-default.json",
+      "path": "Muhurtha-Finder/Preset/Marriage/ejataka-profile-marriage-default.json",
       "isDefault": false,
-      "hash": "d369cd2203a8"
+      "hash": "db90910cc4cd"
     },
     {
       "id": "muhurtha-finder:default",
