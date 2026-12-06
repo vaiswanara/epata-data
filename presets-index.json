@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T07:25:48.832Z",
+  "generatedAt": "2026-12-06T07:35:17.841Z",
   "presets": [
     {
       "id": "jataka-analyzer:Career/career2",
@@ -10,7 +10,7 @@
       "fileName": "career2.json",
       "path": "Jataka-analyzer/Preset/Career/career2.json",
       "isDefault": false,
-      "hash": "b67c0ef60aec"
+      "hash": "73ef3bbb4ae3"
     },
     {
       "id": "jataka-analyzer:Career/default",
