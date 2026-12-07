@@ -1,6 +1,6 @@
 {
   "pages": {
-    "jataka": true,
+    "jataka": false,
     "matching": true,
     "profiles": true,
     "sankalpa": true,
@@ -10,7 +10,6 @@
     "astroclock": true,
     "matrimony-book": true,
     "birth-death": true,
-    "messages": true,
     "epata": true,
     "live-classes": true,
     "student-learning": true,
@@ -24,9 +23,11 @@
     "terminal": true,
     "astrology-fundamentals": true,
     "rule-studio": true,
+    "messages": true,
     "settings": true,
     "about": true,
     "support": true,
     "privacy": true
-  }
+  },
+  "updatedAt": "2026-12-07T07:16:47.694Z"
 }
