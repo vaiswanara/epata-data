@@ -1,6 +1,6 @@
 {
   "pages": {
-    "jataka": false,
+    "jataka": true,
     "matching": true,
     "profiles": true,
     "sankalpa": true,
@@ -29,5 +29,5 @@
     "support": true,
     "privacy": true
   },
-  "updatedAt": "2026-12-07T07:19:26.614Z"
+  "updatedAt": "2026-12-07T07:23:16.206Z"
 }
