@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T10:24:01.385Z",
+  "generatedAt": "2026-12-08T11:15:17.833Z",
   "presets": [
     {
       "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
@@ -20,7 +20,7 @@
       "fileName": "Birth_Time_Checker.json",
       "path": "Jataka-analyzer/Preset/Lagna/Birth_Time_Checker.json",
       "isDefault": false,
-      "hash": "06d0c37a272d"
+      "hash": "65f068e8d13d"
     },
     {
       "id": "jataka-analyzer:Lagna/Lagna",
