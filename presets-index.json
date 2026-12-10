@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T11:15:17.833Z",
+  "generatedAt": "2026-12-10T00:43:17.987Z",
   "presets": [
     {
-      "id": "jataka-analyzer:BPHS/BPHS-RS-V1-C013-Profile",
+      "id": "jataka-analyzer:BPHS/BPHS-C013-Profile",
       "module": "jataka-analyzer",
       "subCategory": "BPHS",
-      "name": "BPHS RS V1 C013 Profile",
-      "fileName": "BPHS-RS-V1-C013-Profile.json",
-      "path": "Jataka-analyzer/Preset/BPHS/BPHS-RS-V1-C013-Profile.json",
+      "name": "BPHS C013 Profile",
+      "fileName": "BPHS-C013-Profile.json",
+      "path": "Jataka-analyzer/Preset/BPHS/BPHS-C013-Profile.json",
       "isDefault": false,
       "hash": "d369cd2203a8"
     },
@@ -41,6 +41,16 @@
       "path": "Jataka-analyzer/Preset/Marriage/kalatra.json",
       "isDefault": false,
       "hash": "f335a73164ea"
+    },
+    {
+      "id": "jataka-analyzer:default",
+      "module": "jataka-analyzer",
+      "subCategory": "General",
+      "name": "Default",
+      "fileName": "default.json",
+      "path": "Jataka-analyzer/Preset/default.json",
+      "isDefault": true,
+      "hash": "65f068e8d13d"
     },
     {
       "id": "muhurtha-finder:Gruhaarambha/Gruhaarambha",
