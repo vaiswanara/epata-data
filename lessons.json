@@ -3946,5 +3946,8 @@
             "thumbnail": "",
             "status": "ON"
         }
-    ]
+    ],
+    "coursePdfs": {
+        "JYOTISHA(ಕನ್ನಡ)-2025": "https://drive.google.com/file/d/1iufEAMsGVxlwGgX_7JNWqP_75IEKZ0xJ/view?usp=drive_link"
+    }
 }
