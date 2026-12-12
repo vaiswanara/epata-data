@@ -3915,12 +3915,12 @@
             "notebookUrl": "",
             "docxUrl": "",
             "markdownUrl": "",
-            "url": "https://vaiswanara.github.io/epata-notes/profiles/enemies_profile_kn.json",
+            "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_kn.json",
             "resources": [
                 {
                     "type": "url",
                     "label": "Jataka-analyzer Profile",
-                    "url": "https://vaiswanara.github.io/epata-notes/profiles/enemies_profile_kn.json"
+                    "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_kn.json"
                 }
             ],
             "thumbnail": "",
@@ -3934,13 +3934,13 @@
             "pdfLink": "",
             "notebookUrl": "",
             "docxUrl": "",
-            "markdownUrl": "https://vaiswanara.github.io/epata-notes/profiles/enemies_profile_te.json",
+            "markdownUrl": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json",
             "url": "",
             "resources": [
                 {
                     "type": "markdown",
                     "label": "jataka-analyzer Profile",
-                    "url": "https://vaiswanara.github.io/epata-notes/profiles/enemies_profile_te.json"
+                    "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json"
                 }
             ],
             "thumbnail": "",
