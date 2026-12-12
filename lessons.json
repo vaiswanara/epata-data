@@ -3892,6 +3892,59 @@
             "url": "",
             "thumbnail": "https://img.youtube.com/vi/d0oMygBAfmo/mqdefault.jpg",
             "status": "ON"
+        },
+        {
+            "id": "MANA:SHASTRA(ಕನ್ನಡ)_L6IcTAYVrg4",
+            "playlist": "MANA:SHASTRA(ಕನ್ನಡ)",
+            "title": "MS137: BG-18th Adhyaya Sanyasa Vs Thyaga",
+            "videoUrl": "https://www.youtube.com/watch?v=L6IcTAYVrg4",
+            "pdfLink": "",
+            "notebookUrl": "",
+            "docxUrl": "",
+            "markdownUrl": "",
+            "url": "",
+            "thumbnail": "https://img.youtube.com/vi/L6IcTAYVrg4/mqdefault.jpg",
+            "status": "ON"
+        },
+        {
+            "id": "JYOTISHA(ಕನ್ನಡ)-2025_1797072142797",
+            "playlist": "JYOTISHA(ಕನ್ನಡ)-2025",
+            "title": "KA75: Shatru Sthaana-1",
+            "videoUrl": "",
+            "pdfLink": "",
+            "notebookUrl": "",
+            "docxUrl": "",
+            "markdownUrl": "",
+            "url": "https://vaiswanara.github.io/epata-notes/profiles/enemies_profile_kn.json",
+            "resources": [
+                {
+                    "type": "url",
+                    "label": "Jataka-analyzer Profile",
+                    "url": "https://vaiswanara.github.io/epata-notes/profiles/enemies_profile_kn.json"
+                }
+            ],
+            "thumbnail": "",
+            "status": "ON"
+        },
+        {
+            "id": "JYOTISHA(తెలుగు)-2025_1797072196093",
+            "playlist": "JYOTISHA(తెలుగు)-2025",
+            "title": "TE75: Shatru Sthaanamu-1",
+            "videoUrl": "",
+            "pdfLink": "",
+            "notebookUrl": "",
+            "docxUrl": "",
+            "markdownUrl": "https://vaiswanara.github.io/epata-notes/profiles/enemies_profile_te.json",
+            "url": "",
+            "resources": [
+                {
+                    "type": "markdown",
+                    "label": "jataka-analyzer Profile",
+                    "url": "https://vaiswanara.github.io/epata-notes/profiles/enemies_profile_te.json"
+                }
+            ],
+            "thumbnail": "",
+            "status": "ON"
         }
     ]
 }
