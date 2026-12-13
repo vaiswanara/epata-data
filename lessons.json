@@ -3941,13 +3941,18 @@
             "pdfLink": "",
             "notebookUrl": "",
             "docxUrl": "",
-            "markdownUrl": "",
+            "markdownUrl": "https://vaiswanara.github.io/epata-notes/telugu/astrology/2025/md_files/TE75.md",
             "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json",
             "resources": [
                 {
                     "type": "url",
                     "label": "Jataka-Analyzer-url",
                     "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json"
+                },
+                {
+                    "type": "markdown",
+                    "label": "TE75: Shatru Sthaanamu",
+                    "url": "https://vaiswanara.github.io/epata-notes/telugu/astrology/2025/md_files/TE75.md"
                 }
             ],
             "thumbnail": "",
