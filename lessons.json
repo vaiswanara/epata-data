@@ -3931,6 +3931,26 @@
             ],
             "thumbnail": "https://img.youtube.com/vi/CmU3BxfEHaM/mqdefault.jpg",
             "status": "ON"
+        },
+        {
+            "id": "JYOTISHA(తెలుగు)-2025_1797171322069",
+            "playlist": "WebApp",
+            "title": "TE75: Shatru Sthaanam",
+            "videoUrl": "",
+            "pdfLink": "",
+            "notebookUrl": "",
+            "docxUrl": "",
+            "markdownUrl": "",
+            "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json",
+            "resources": [
+                {
+                    "type": "url",
+                    "label": "Jataka-Analyzer-url",
+                    "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json"
+                }
+            ],
+            "thumbnail": "",
+            "status": "ON"
         }
     ]
 }
