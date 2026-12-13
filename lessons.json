@@ -3934,13 +3934,18 @@
             "pdfLink": "",
             "notebookUrl": "",
             "docxUrl": "",
-            "markdownUrl": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json",
-            "url": "",
+            "markdownUrl": "https://vaiswanara.github.io/epata-notes/kannada/astrology/2025/md_files/KA75.md",
+            "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json",
             "resources": [
                 {
-                    "type": "markdown",
+                    "type": "url",
                     "label": "jataka-analyzer Profile",
                     "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json"
+                },
+                {
+                    "type": "markdown",
+                    "label": "KA75: Shatru Sthaana Vichaara",
+                    "url": "https://vaiswanara.github.io/epata-notes/kannada/astrology/2025/md_files/KA75.md"
                 }
             ],
             "thumbnail": "",
