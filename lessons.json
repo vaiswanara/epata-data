@@ -3916,12 +3916,12 @@
             "notebookUrl": "",
             "docxUrl": "",
             "markdownUrl": "https://vaiswanara.github.io/epata-notes/kannada/astrology/2025/md_files/KA75.md",
-            "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json",
+            "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_kn.json",
             "resources": [
                 {
                     "type": "url",
                     "label": "jataka-analyzer Profile",
-                    "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_te.json"
+                    "url": "https://vaiswanara.github.io/epata-notes/profiles/H6/Ripu/enemies_profile_kn.json"
                 },
                 {
                     "type": "markdown",
